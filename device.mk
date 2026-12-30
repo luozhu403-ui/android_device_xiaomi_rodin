@@ -229,11 +229,17 @@ PRODUCT_PACKAGES += \
     init.project.rc \
     init.sensor_2_0.rc \
     ueventd.mt6899.rc \
-    ueventd.xiaomi.rc
+    ueventd.xiaomi.rc \
+    liveboot.rc
 
 PRODUCT_PACKAGES += \
     init.insmod.sh \
     init.pstore_blk.sh
+
+# LuoshuiOS: LiveBoot assets (boot log instead of boot animation)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/prebuilts/liveboot/liveboot.apk:$(TARGET_COPY_OUT_SYSTEM)/etc/liveboot/liveboot.apk \
+    $(LOCAL_PATH)/prebuilts/liveboot/config:$(TARGET_COPY_OUT_SYSTEM)/etc/liveboot/config
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/init/init.recovery.mt6899.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.mt6899.rc \

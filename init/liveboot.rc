@@ -1,0 +1,12 @@
+# LuoshuiOS: baked LiveBoot (Chainfire LiveBoot runner, no root module)
+# Shows logcat live on the boot screen instead of a boot animation.
+service liveboot /system/bin/sh -c "export NO_ADDR_COMPAT_LAYOUT_FIXUP=1 ANDROID_ROOT=/system CLASSPATH=/system/etc/liveboot/liveboot.apk LD_LIBRARY_PATH=/system/lib64:/system/lib64/drm:/system/lib64/hwasan:/vendor/lib64:/vendor/lib64/camera:/vendor/lib64/egl:/vendor/lib64/hw:/vendor/lib64/mediacas:/vendor/lib64/mediadrm:/vendor/lib64/soundfx:/system/bin PATH=/data/adb/ksu/bin:/data/adb/bakasu/bin:/apex/com.android.runtime/bin:/system/bin:/system/xbin:$PATH; exec /system/bin/app_process64 /system/bin --nice-name=eu.chainfire.liveboot:root eu.chainfire.liveboot.shell.Runner /system/etc/liveboot/liveboot.apk boot $(cat /system/etc/liveboot/config)"
+    class core
+    user shell
+    group shell
+    seclabel u:r:shell:s0
+    disabled
+    oneshot
+
+on post-fs-data
+    start liveboot

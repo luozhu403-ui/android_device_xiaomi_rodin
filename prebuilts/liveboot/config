@@ -1,0 +1,11 @@
+dark
+logcatlevels=WEFS
+logcatbuffers=C
+logcatformat=brief
+logcatnocolors
+dmesg=0--1
+lines=80
+wordwrap
+suicidedelay=0
+fallbackwidth=1220
+fallbackheight=2712

@@ -138,3 +138,9 @@ prebuilt_etc {
     relative_install_path: "init/hw",
     vendor: true,
 }
+
+prebuilt_etc {
+    name: "liveboot.rc",
+    src: "liveboot.rc",
+    relative_install_path: "init",
+}
